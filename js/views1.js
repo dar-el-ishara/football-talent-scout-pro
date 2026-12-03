@@ -2,6 +2,7 @@
 /* ===== Shell, auth, dashboard, players, evaluation ===== */
 const NAV = [['dashboard', '📊', 'لوحة المعلومات', 'Dashboard'], ['players', '👥', 'اللاعبون', 'Players'], ['live', '📝', 'تقرير مباشر', 'Live report'], ['pipeline', '🔀', 'مسار الاستقطاب', 'Pipeline'], ['compare', '⚖️', 'المقارنة', 'Compare'], ['trials', '🏟️', 'التجارب', 'Trials'], ['videos', '🎬', 'مركز الفيديو', 'Video center'], ['map', '🗺️', 'الخريطة والشبكة', 'Map & network'], ['assistant', '🤖', 'المساعد الكشفي', 'Scouting assistant'], ['reports', '📄', 'التقارير', 'Reports'], ['academy', '🎓', 'أكاديمية الكشف', 'Education'], ['org', '🏢', 'المؤسسة والفرق', 'Organization'], ['settings', '⚙️', 'الإعدادات', 'Settings']];
 const BOTTOM = ['dashboard', 'players', 'live', 'pipeline'];
+const SHORT = { dashboard: ['اللوحة', 'Home'], players: ['اللاعبون', 'Players'], live: ['تقرير', 'Report'], pipeline: ['المسار', 'Pipeline'] };
 const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return { name: h[0] || 'dashboard', a: h[1], b: h[2] }; };
 const page = (title, body, actions = '') => `<div class="ph"><h1>${title}</h1><div class="pa">${actions}</div></div>${body}`;
 const go = h => { location.hash = h; };
@@ -19,7 +20,7 @@ async function render() {
   let html; try { html = await V(r); } catch (e) { console.error(e); html = `<div class="card bad">${E(e.message)}</div>`; }
   const items = NAV.filter(n => S.user.role !== 'viewer' || ['dashboard', 'reports', 'academy', 'settings'].includes(n[0]));
   const nav = items.map(n => `<a href="#/${n[0]}" class="${r.name === n[0] ? 'on' : ''}"><i>${n[1]}</i><span>${bi(n[2], n[3])}</span></a>`).join('');
-  const bot = items.filter(n => BOTTOM.includes(n[0])).map(n => `<a href="#/${n[0]}" class="${r.name === n[0] ? 'on' : ''}"><i>${n[1]}</i><span>${AR() ? n[2] : n[3]}</span></a>`).join('') + `<a href="javascript:void 0" data-act="moreMenu"><i>☰</i><span>${tx('المزيد', 'More')}</span></a>`;
+  const bot = items.filter(n => BOTTOM.includes(n[0])).map(n => `<a href="#/${n[0]}" class="${r.name === n[0] ? 'on' : ''}"><i>${n[1]}</i><span>${AR() ? SHORT[n[0]][0] : SHORT[n[0]][1]}</span></a>`).join('') + `<a href="javascript:void 0" data-act="moreMenu"><i>☰</i><span>${tx('المزيد', 'More')}</span></a>`;
   app.innerHTML = `<aside class="side"><div class="brand">⚽ <b>FOOTBALL TALENT SCOUT PRO</b></div>${nav}</aside>
   <div class="main"><header class="top"><div class="brand m">⚽ SCOUT PRO</div><div class="tools"><button class="ic" data-act="lang" title="Language">${AR() ? 'EN' : 'عربي'}</button><button class="ic" data-act="theme">${S.theme === 'dark' ? '☀️' : '🌙'}</button><button class="ic" data-act="lock" title="${tx('قفل', 'Lock')}">🔒</button><span class="who">${E(S.user.name)} · ${biO(ROLES[S.user.role])}</span></div></header>
   <main class="view">${html}</main></div><nav class="bot">${bot}</nav>`;
