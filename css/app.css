@@ -49,5 +49,5 @@ fieldset{border:1px solid var(--bd);border-radius:14px;margin:0 0 12px;padding:1
 @media(max-width:820px){.side{display:none}.top .m{display:block}.bot{display:flex}.who{display:none}.view{padding:12px;padding-bottom:90px}.arow{grid-template-columns:1fr}.catrow{grid-template-columns:repeat(2,1fr)}}
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff}.rep{padding:0}.rep h2,.rep h3,.rep .kv{break-inside:avoid}@page{size:A4;margin:14mm}}
 .row-item>div:not(.av){flex:1}.row-item>.av{flex:none}
-.rep .tbl{table-layout:fixed;word-break:break-word}.rep .rhead h1{font-size:1.5rem}
-.toast{bottom:auto;top:64px}
+.rep .tbl{table-layout:auto;font-size:.78rem}.rep .tbl th,.rep .tbl td{overflow-wrap:break-word;padding:4px 5px}.rep .rhead h1{font-size:1.5rem}
+.toast{bottom:auto;top:100px}
